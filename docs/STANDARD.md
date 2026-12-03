@@ -4,6 +4,9 @@ A version **passes** when every item in A is present **and** B has zero verified
 Passing means *complete and clean enough to publish*. It does **not** mean the design is at featured level
 (see C).
 
+A brand project is **done** only when it passes A + B **and** D: publishable *and* deliverable. A portfolio
+set without the delivery package is not done, even if it would pass for publishing.
+
 ## A · Required (all of them)
 
 | # | Item | Check |
@@ -44,6 +47,27 @@ Do not claim a quality verdict. What failed so far: absolute model scores did no
 ordinary work, and two coders could not agree on what counts as a "graphic system" or "consistent art
 direction". Candidate to calibrate before use: **logo-off recognition** — hide the mark on your application
 images, mix them with other brands, and ask a model that has never seen the brand to group them.
+
+## D · Delivery package (all of them, every brand project)
+
+The client, or the owner, can hand these to a printer, a web developer or a new designer without asking.
+
+| # | Item | Check |
+|---|---|---|
+| 1 | **Logo package** | Every lockup × full color / reversed / one-color black / one-color white; screen files (SVG, PNG, PDF) and print files (AI, EPS, PDF in CMYK); artboards tight to the art |
+| 2 | **Color spec** | HEX / RGB, CMYK (from a proof or an ICC conversion, never a guess), tints, contrast rules for text |
+| 3 | **Type spec** | Fonts licensed for commercial use (licence files included), hierarchy with sizes for print and screen, minimum size |
+| 4 | **Graphic system files** | Every pattern, element and icon as its own vector file, with rules (scale, crop, color) |
+| 5 | **Business card print files** | Each person's card, CMYK, 3 mm bleed, text outlined, PDF/X-1a with crop marks |
+| 6 | **Stationery and office templates** | Letterhead (editable Word / Pages), envelope, slide template, and any document the business sends (quote, invoice, contract) |
+| 7 | **Digital kit** | Favicon set, social avatars, share image, email signature, design tokens for the web |
+| 8 | **Applications for this business** | The touchpoints this business really has (signage, packaging, vehicle, merch, booth…), each with production size |
+| 9 | **Motion files** | MP4 + GIF, light and dark backgrounds |
+| 10 | **Brand guidelines PDF** | Story / basics / applications, page numbers, rebuilt by one command |
+| 11 | **Delivery bundle** | One archive with a read-me first file and font licences; split per email limit or shared by a cloud link |
+
+Pick the applications in D8 for the business, not from a fixed list. Anything that is still a question for
+the client (unknown phone numbers, unconfirmed CMYK) is listed in the read-me, never filled with a guess.
 
 ## Where 5–7 come from
 

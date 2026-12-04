@@ -35,11 +35,15 @@ At most 3 rounds per gate.
 7. **Digital / web**: favicon set, share card, WeChat covers, avatars, email signature, `tokens.css`, icon sprite.
    **Motion**: storyboard first; last frame = official lockup; write-on = split into stroke ribbons, then check
    every frame (`scripts/check_reveal.py`) and look at frames from the encoded video.
+   **Web 3D** (optional, `webgl/`): extrude the delivered SVGs with Three.js in unlit spec colours; scenes are pure
+   functions of time, so `webgl/film.mjs` renders the same scene frame-exact to video.
 8. **Office**: `.pptx` (python-pptx) and Word letterhead (python-docx) + the OFL font files.
 9. **Manual**: HTML pages → PNG (review) + vector PDF → compiled with computed TOC. Few words per page.
-10. **Deliver**: folders by use + "read me first"; `scripts/split_for_email.py` for attachment limits.
+10. **Deliver**: folders by use + "read me first", built from a manifest (`scripts/bundle.py`);
+    `scripts/split_for_email.py` for attachment limits.
 11. **Portfolio case study**: boards built by script from real vectors, mockups = blank AI scenes + your artwork,
-    motion board + separate GIF modules, public variant for contact details, AI credits.
+    motion board + separate GIF modules (`scripts/gif_for_upload.py`), public variant for contact details,
+    AI credits. Write in the platform's language (English-first on Behance); update by replacing modules.
 
 ## Rules
 

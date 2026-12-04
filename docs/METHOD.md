@@ -131,6 +131,19 @@ product sub-brand badges in the parent's language, spot illustrations made only 
 - State where each animation is used, and only promise uses you can stand behind (some desktop mail clients
   show just the first frame of a GIF, which is blank in a draw-on).
 
+## Phase 7c · Web 3D scenes (optional, `webgl/`)
+
+- Extrude the brand's **own** SVGs (from the logo package) with Three.js into "paper-cut" 3D: unlit material,
+  no tone mapping, sRGB output, so the front faces are exactly the spec colours. Side walls a shade darker
+  read as thickness; keep a metallic colour's edge unchanged so it reads as a gilded edge.
+- Two patterns cover most needs: a **layered loop** (motifs on near / middle / far layers drifting, for a web
+  hero or a booth screen) and a **slice reveal** (the mark cut into bands at different depths that line up into
+  the exact mark when the camera arrives, for an opener).
+- Write every scene as a pure function of time. The same code then drives the live page and a **frame-exact
+  film** (`webgl/film.mjs`): no screen recording, no dropped frames, identical pixels on every run.
+- Loops: every period divides the duration, so frame 0 equals frame dur. Check it by comparing PNGs.
+- Live page: pause when off-screen, honour reduced motion (draw the final frame), cap the pixel ratio at 2.
+
 ## Phase 8 · Office templates people actually use
 
 - PPT: `python-pptx`, 8 layouts (cover, TOC, section, content, 3-column, data, quote, closing), all text
@@ -150,7 +163,8 @@ page, computes TOC page numbers, and merges. Text on pages stays short — one h
 ## Phase 10 · Deliver
 
 One folder per use (manual, logo RGB/CMYK, print files, templates, fonts, avatars, digital, web, merch)
-with a "read me first". Email limits: keep each message's attachments ≤ ~18 MB raw (base64 adds ~37%);
+with a "read me first". Describe the bundle in a manifest and build it with `scripts/bundle.py`: it refuses to
+write if any source is missing or empty, so a moved file cannot silently drop out of v2. Email limits: keep each message's attachments ≤ ~18 MB raw (base64 adds ~37%);
 `scripts/split_for_email.py` packs folders into numbered zips and verifies nothing is missing.
 
 ## Phase 11 · The portfolio case study
@@ -159,9 +173,14 @@ with a "read me first". Email limits: keep each message's attachments ≤ ~18 MB
   → craft detail → color and type → graphic system → applications → motion → credits.
 - **Boards are code**: every board is rebuilt from the real vectors with embedded font subsets, and an
   assemble script writes numbered upload modules plus one long preview image. Change a source, rerun the chain.
+- **Write for the platform's readers**: on an English-language portfolio site, titles, captions and the
+  project description are English; the native script stays as small notes, type specimens and the brand's
+  own lettering in applications.
 - **Motion in the case study**: one board with a few labeled frames per animation (extracted from the final
   video by the script, so they stay in sync) and one line on where each is used. Upload GIF/video as separate
-  modules; keep them out of the static long image so frames are not duplicated.
+  modules; keep them out of the static long image so frames are not duplicated. Upload limits are small
+  (often 8 MB per GIF): `scripts/gif_for_upload.py` steps down fps, width and palette until it fits.
+- **Update by replacing modules**, not by re-uploading the project: the URL, views and appreciations stay.
 - **Mockups**: image models generate blank scenes only; warp the real artwork onto them in code.
 - **Clear it before it is shown**: client facts are private by default. Ask which business facts may be said,
   and whether addresses and people may appear. Build a **public variant** of anything with contact details

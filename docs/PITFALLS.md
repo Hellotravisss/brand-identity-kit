@@ -40,6 +40,8 @@
   Verify `.docx` by rendering through Pages instead.
 - PPT/Word won't carry fonts — ship OFL font files with the templates.
 - No bleed elements on letterhead; office printers leave a white margin.
+- A motif scaled up as letterhead decoration fights the letter text. Keep it to a corner at roughly half
+  its cover size, and test with a real page of body copy.
 
 ## Headless Chrome rendering
 - Headless screenshots don't advance CSS animations (`--virtual-time-budget` doesn't help) — verify
@@ -50,6 +52,10 @@
 - Headless Chrome won't make a window narrower than ~500 px: `--window-size=390,…` silently lays the page
   out at 500 and crops the screenshot, so a mobile layout looks cut off on the right. Load the page in a
   390 px wide `<iframe>` inside a wider window and crop the screenshot instead.
+- `--print-to-pdf` can spill one pixel of overflow onto a blank second page. Set `html,body{overflow:hidden}`
+  with exact page size, and check the page count; if it still happens keep page 1 only.
+- A Chrome profile directory may still be locked when the process exits: deleting it at once fails with
+  `ENOTEMPTY`. Wait half a second and ignore that error.
 - Text in an SVG you rasterize (librsvg / sharp) falls back to a default font when the font isn't installed
   on that machine — share cards come out in Helvetica. Outline the text to paths before rasterizing.
 
@@ -123,5 +129,22 @@
 - Check frame 0 as a still: art that is clipped on one side while the others have margin looks like a mistake.
 - Some desktop mail clients show only the first frame of a GIF. Do not offer a draw-on animation (blank first frame) as an email signature.
 
+## WebGL scenes
+- `toDataURL()` after a render returns a blank image unless the renderer was created with
+  `preserveDrawingBuffer: true`. Turn it on for the film only; it costs performance on the live page.
+- SVG y points down, WebGL y points up. Flip the shape group (`scale.y = -1`) or every mark comes out upside down.
+- Paths drawn later in the SVG must sit a hair in front (a tiny z step), otherwise they z-fight with the paths
+  behind them as soon as the camera turns.
+- Lit materials and tone mapping shift colours away from the spec. Use unlit materials, `NoToneMapping` and sRGB output, then colour-pick the render.
+- A loop only closes if every period (drift, sway, camera) divides the duration. One 7 s sway in a 10 s loop jumps at the seam.
+- Slice reveal: give the bands a tiny overlap or seams show once aligned, and keep the camera's end point
+  fixed. Moving the camera back for narrow screens breaks the alignment; widen the field of view instead.
+- A loop film stops one frame short of the duration (that frame is frame 0 again); a one-shot includes its last frame.
+- A GIF of a pattern-heavy loop (many small coloured shapes moving at once) is huge: one 10 s loop came out
+  at 21 MB with a full dithered palette. Flat brand colours need no dither: 15 fps, ~1000 px and 96 colours gave 7 MB with no visible loss.
+
 ## Publishing the case study
 - Real addresses can be printed on mockups through code paths nobody looks at (per-person overrides that replace name and phone but keep the address). Build portfolio assets from a **public variant** behind a switch, keep client files unchanged (compare bytes), and have mockups read only the public folder. Outlined text cannot be searched afterwards, so log every string passed to the outliner and scan that list.
+- Updating a portfolio project: replace images in place (each module's "replace" action) instead of deleting
+  and re-uploading, which resets order, captions and stats. Editors often hide file inputs; find the
+  input element the replace button opens rather than clicking at coordinates.

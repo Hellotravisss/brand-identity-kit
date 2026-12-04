@@ -1,0 +1,4 @@
+{"name":"brand-webgl","private":true,"type":"module",
+ "scripts":{"build":"esbuild example/main.js --bundle --minify --format=iife --target=es2020 --outfile=example/dist/brandgl.js",
+            "film":"node film.mjs --root example"},
+ "dependencies":{"esbuild":"0.28.1","three":"0.186.1"}}

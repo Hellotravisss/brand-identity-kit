@@ -31,6 +31,9 @@ No client material is included here — only the method and generic tools.
 | `scripts/brandcolor.py` | OKLCH tint ramp + WCAG contrast verdicts |
 | `scripts/ai_export.jsx` | Illustrator batch export: RGB + brand-specified CMYK, AI/EPS(AI8)/PDF |
 | `scripts/print_check.py` | Pre-flight a print PDF: trim/bleed boxes, CMYK values, RGB, fonts |
+| `scripts/bundle.py` | Build the delivery zip from a JSON manifest; refuses to write if any source is missing or empty |
+| `scripts/gif_for_upload.py` | Encode a video as a looping GIF that fits an upload limit (steps down fps / width / palette) |
+| `webgl/` | Brand SVGs as extruded Three.js scenes (layered loop, slice reveal) + a frame-exact film renderer |
 | `scripts/split_for_email.py` | Pack a delivery folder into zips that fit email limits, verify nothing is missing |
 
 ## Install as a skill
@@ -56,7 +59,12 @@ python3 scripts/print_check.py card.pdf --trim 90x54 --bleed 3
 # Motion: flag frames with a stray edge while the mark is being written (needs ffmpeg)
 python3 scripts/check_reveal.py logo.mp4 --start 10 --end 165
 
-# Deliver: split for email
+# Web 3D: render a scene frame by frame to video, then a GIF that fits an 8 MB upload
+(cd webgl && npm install && npm run build && node film.mjs --root example --scene reveal --out reveal.mp4)
+python3 scripts/gif_for_upload.py webgl/reveal.mp4 reveal.gif --max-mb 8
+
+# Deliver: build the bundle from a manifest, then split for email
+python3 scripts/bundle.py delivery.json --version v2
 python3 scripts/split_for_email.py ./delivery --limit 18 --out ./mail
 ```
 

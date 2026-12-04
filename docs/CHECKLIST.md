@@ -50,13 +50,20 @@
 - [ ] Smoothness measured; every writing frame through `check_reveal.py`; flagged frames zoomed in
 - [ ] Frames extracted from the encoded video looked at (also on a phone if the owner will watch there)
 
+## Web 3D scenes (optional)
+- [ ] Built from the delivered SVGs, not redrawn; front faces colour-pick to the spec hex
+- [ ] Loop seam checked (first frame vs frame at dur); reveal aligned with no seams at the end
+- [ ] Live page: pauses off-screen, reduced motion shows a still, checked on a phone
+
 ## Portfolio case study
 - [ ] Publishable client facts confirmed **before** they go on a board or to an external model
 - [ ] Public variant used for anything with contact details; client files unchanged (compare bytes)
 - [ ] Specimens do not set the brand name in the uncustomized base font; stated rules match the applications
+- [ ] Text in the platform's language (English-first on Behance); native script as small notes
+- [ ] Each GIF under the upload limit (`gif_for_upload.py`)
 - [ ] Credits: AI use and required attribution; fictional names, phones, emails
 
 ## Handover
-- [ ] "Read me first" index
+- [ ] "Read me first" index; bundle built from a manifest (`bundle.py`), no missing or empty source
 - [ ] Split for email if needed, every file accounted for
 - [ ] Open questions listed separately (not guessed into the files)

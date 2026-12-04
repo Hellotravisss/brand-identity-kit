@@ -144,6 +144,34 @@ product sub-brand badges in the parent's language, spot illustrations made only 
 - Loops: every period divides the duration, so frame 0 equals frame dur. Check it by comparing PNGs.
 - Live page: pause when off-screen, honour reduced motion (draw the final frame), cap the pixel ratio at 2.
 
+## Phase 7d · Exploded technical drawings (optional, with the `anatomy` skill)
+
+Use one when the business is a *process* (sourcing, inspection, assembly, packaging): an isometric exploded
+view of the real object explains it faster than a paragraph, and it stays in the brand's line language.
+
+- **Pick one real object whose layers are the steps.** For example, an export carton lifted apart bottom to top:
+  outer carton → divider → inner boxes → product → lid. Each layer carries a circled number, and the
+  numbers map 1:1 to a short checklist next to the figure. The checklist carries the meaning, and the
+  numbers tie it to the drawing.
+- **Real logo files, placed and not redrawn.** Read the logo package SVG, strip its `<svg>` wrapper and wrap the
+  paths in `<g transform="{face matrix} scale(w / viewBoxW) translate(-viewBoxX -viewBoxY)">`. The face matrix is
+  the kit's `sideMatrix` or `topMatrix`. Use the mono version where the real object would be printed in
+  one colour (shipping marks), the colour version on a pale label patch where the substrate is dark. Never
+  recolour the mark to fit the drawing.
+- **Brand colour as a single accent.** Re-theme the kit's light palette to the brand's paper and ink. Wrap
+  the one product layer in a class that overrides the top and side fills with the brand colour, using four
+  shades by facing. Everything else stays neutral line art.
+- **Detail that belongs to the object.** A carton gets an open mouth with inner walls clipped to the
+  opening, flute dots on the cut rim, strap bands, a hand-hold, up arrows and a box-maker stamp. A lid is
+  four flaps with score lines, not one plate. The opened inner box has a dark interior and the empty seat of
+  the item taken out. A barcode sits on its own white patch, which also gives its bars an outline to end on.
+- **Two outputs from one build.** The interactive page (card, readout, idle motion) for the portfolio, and a
+  **static standalone SVG** for the website. An `<img>` SVG cannot see page CSS, so embed the theme and the
+  accent `<style>` inside the file.
+- **Checks.** Run the line-end check to 0, take 4× close-ups of every layer, and capture a 390 px phone
+  view. On phones, hide tiny face text behind a media query and size the numbers so a circle is at least
+  about 10 px on screen.
+
 ## Phase 8 · Office templates people actually use
 
 - PPT: `python-pptx`, 8 layouts (cover, TOC, section, content, 3-column, data, quote, closing), all text

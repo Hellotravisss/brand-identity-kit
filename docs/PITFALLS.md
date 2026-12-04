@@ -148,3 +148,16 @@
 - Updating a portfolio project: replace images in place (each module's "replace" action) instead of deleting
   and re-uploading, which resets order, captions and stats. Editors often hide file inputs; find the
   input element the replace button opens rather than clicking at coordinates.
+
+## Exploded isometric drawings (anatomy)
+
+- **`sideMatrix(at2d, z, P, face)` takes a 2D point and a separate z.** Passing `[x, y, z]` with `z = 0` silently
+  puts every face label on the bottom edge.
+- **Marks floating in air read as noise.** A step number must sit on a face of the part it names. On a
+  thin part (a lid), print it on the top face.
+- **Flaps hidden under other flaps disappear.** In an exploded lid, offset the minor flaps so they stick out
+  symmetrically past the major flaps. Otherwise viewers see one plate.
+- **Short free lines fail the line-end check** (barcode bars, ticks). Give them the real backing they have
+  in life (a printed white patch), or mark them free only if they truly end in air.
+- **Desktop-sized face text is unreadable on phones.** Wrap it in a class hidden under `max-width: 520px`.
+  Enlarge the numbered circles instead of shrinking the drawing.

@@ -161,3 +161,7 @@
   in life (a printed white patch), or mark them free only if they truly end in air.
 - **Desktop-sized face text is unreadable on phones.** Wrap it in a class hidden under `max-width: 520px`.
   Enlarge the numbered circles instead of shrinking the drawing.
+
+## AI-generated blank business cards are the wrong shape
+
+Image models draw "blank business cards" at roughly 1.5:1, whatever ratio the prompt asks for. Real cards are 1.75:1 (3.5 x 2 in) or 1.67:1 (90 x 54 mm). Warping the artwork into the AI card squashes the logo by 10-15%, and model reviewers do not catch it. Generate an empty surface instead and composite the cards top-down at the exact ratio (board edge + layered soft shadows). Check: measure the card quad in the final image and compare it with the print size.

@@ -165,3 +165,7 @@
 ## AI-generated blank business cards are the wrong shape
 
 Image models draw "blank business cards" at roughly 1.5:1, whatever ratio the prompt asks for. Real cards are 1.75:1 (3.5 x 2 in) or 1.67:1 (90 x 54 mm). Warping the artwork into the AI card squashes the logo by 10-15%, and model reviewers do not catch it. Generate an empty surface instead and composite the cards top-down at the exact ratio (board edge + layered soft shadows). Check: measure the card quad in the final image and compare it with the print size.
+
+## Behance publish form limits
+
+Title: 55 characters. Description: 1000 characters, cut silently at the limit (the AI-disclosure line usually sits at the end and is the first to go). Tags: 10. Categories: 3. Check field lengths in the page before pressing Publish. The auto cover crops the first module and the title overlay covers its bottom third; pick a cover whose subject sits in the upper two thirds.

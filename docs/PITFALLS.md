@@ -169,3 +169,11 @@ Image models draw "blank business cards" at roughly 1.5:1, whatever ratio the pr
 ## Behance publish form limits
 
 Title: 55 characters. Description: 1000 characters, cut silently at the limit (the AI-disclosure line usually sits at the end and is the first to go). Tags: 10. Categories: 3. Check field lengths in the page before pressing Publish. The auto cover crops the first module and the title overlay covers its bottom third; pick a cover whose subject sits in the upper two thirds.
+
+## Replacing an image on a published Behance project
+
+- The editor lives at `behance.net/portfolio/editor?project_id=<id>`; `/gallery/<id>/.../modules/edit` is a 404.
+- Each image's pencil menu has **Replace Image**, which creates a file input on click and opens the native picker. To upload by script, patch `HTMLInputElement.prototype.click` (and `showPicker`) so a `type=file` input is appended to the page instead of opened, then fill that input.
+- Every module's menu exists in the DOM at once. Pick the right **Replace Image** by walking up from the button to the module that contains the target `<img>`; screen position is not reliable and a wrong pick silently replaces another board.
+- A replaced image keeps its place and caption. After **Update Project**, check the live page: same module count, and the old file names gone.
+- In a two-card flat-lay, put the front on top. A back card laid over the front can hide the QR code or contact lines.
